@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة الطويل التعليمية</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-soft: #eef3fa;
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #0f294a;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --border: #dbe3ef;
+      --ok-bg: #dcfce7;
+      --ok-ink: #166534;
+      --warn-bg: #fef3c7;
+      --warn-ink: #92400e;
+      --hide-bg: #f1f5f9;
+      --hide-ink: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0b1f38 0%, var(--primary) 60%, #163a66 100%);
+      color: #ffffff;
+      padding: 18px 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    header small {
+      display: block;
+      margin-top: 4px;
+      color: #dbeafe;
+      font-size: 13px;
+    }
+
+    .nav-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: inherit;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:hover {
+      opacity: 0.94;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-nav {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-nav.active {
+      background: #ffffff;
+      color: var(--primary);
+    }
+
+    .btn-ghost {
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #fecaca;
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 24px auto 40px;
+      padding: 0 16px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+      margin-bottom: 20px;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      align-items: center;
+    }
+
+    input, select {
+      font-family: inherit;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: var(--primary);
+    }
+
+    .meta {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .meta div {
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge-visible {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+    }
+
+    .badge-enrolled_only {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+    }
+
+    .badge-hidden {
+      background: var(--hide-bg);
+      color: var(--hide-ink);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2, .section-head h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 32px 16px;
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: 14px;
+      color: var(--muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>منصة الطويل التعليمية</h1>
+        <small>من الصف الأول الابتدائي إلى الثالث الثانوي — البكالوريا المصرية</small>
+      </div>
+      <div class="nav-group">
+        <button id="btnStudent" class="btn-nav active" type="button" onclick="showTab('student')">واجهة الطالب</button>
+        <button id="btnAdmin" class="btn-nav" type="button" onclick="showTab('admin')">لوحة الإدارة</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="studentTab">
+      <div class="panel">
+        <div class="controls">
+          <input id="searchInput" type="search" placeholder="ابحث باسم الكورس، الدرس، أو المدرس..." oninput="render()" />
+          <select id="stageFilter" onchange="render()">
+            <option value="all">كل المراحل الدراسية</option>
+            <option value="primary">ابتدائي (1 - 6)</option>
+            <option value="prep">إعدادي (1 - 3)</option>
+            <option value="baccalaureate">ثانوي — بكالوريا مصرية</option>
+          </select>
+          <select id="trackFilter" onchange="render()">
+            <option value="all">كل المسارات</option>
+            <option value="general">عام / أساسي</option>
+            <option value="medicine">الطب وعلوم الحياة</option>
+            <option value="engineering">الهندسة وعلوم الحاسب</option>
+            <option value="business">الأعمال</option>
+            <option value="arts">الآداب والفنون</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <span id="resultCount"></span>
+        <button class="btn-ghost" type="button" onclick="resetFilters()">إعادة ضبط الفلاتر</button>
+      </div>
+
+      <div id="studentList" class="grid"></div>
+    </section>
+
+    <section id="adminTab" class="hidden">
+      <div class="panel">
+        <div class="section-head">
+          <h2>إضافة كورس أو درس جديد</h2>
+        </div>
+        <div class="controls">
+          <input id="titleInput" type="text" placeholder="اسم الكورس أو الدرس" />
+          <input id="teacherInput" type="text" placeholder="اسم المدرس" />
+          <select id="stageInput">
+            <option value="primary">ابتدائي (1 - 6)</option>
+            <option value="prep">إعدادي (1 - 3)</option>
+            <option value="baccalaureate">ثانوي — بكالوريا مصرية</option>
+          </select>
+          <select id="trackInput">
+            <option value="general">عام / أساسي</option>
+            <option value="medicine">الطب وعلوم الحياة</option>
+            <option value="engineering">الهندسة وعلوم الحاسب</option>
+            <option value="business">الأعمال</option>
+            <option value="arts">الآداب والفنون</option>
+          </select>
+          <select id="visInput">
+            <option value="visible">ظاهر للجميع</option>
+            <option value="enrolled_only">مخصص لطلاب الكورس</option>
+            
